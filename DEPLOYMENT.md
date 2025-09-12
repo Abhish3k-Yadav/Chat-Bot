@@ -53,6 +53,30 @@ VITE_BACKEND_URL=https://your-backend-domain.com
 5. Ensure the publish directory is: `dist`
 6. Deploy from the `/frontend` folder
 
+**For Render (Static Site) specifically:**
+
+| Field | Value |
+|-------|-------|
+| Root Directory | `frontend` |
+| Build Command | `npm install && npm run build` (or `npm ci && npm run build` if you add a lockfile) |
+| Publish Directory | `dist` |
+| Environment Variable | `VITE_BACKEND_URL=https://your-backend-domain.com` |
+
+If you ever see `sh: 1: vite: Permission denied` during the build:
+
+1. Ensure Root Directory is exactly `frontend` (otherwise devDependencies not installed).
+2. Remove any `NODE_ENV=production` you may have set on the Static Site (it strips devDependencies).
+3. Clear build cache (Render dashboard) and redeploy.
+4. Fallback: change build script in `frontend/package.json` to:
+
+```json
+"build": "tsc -b && node node_modules/vite/bin/vite.js build"
+```
+
+5. (Optional) Pin Node version: add `.nvmrc` with `20` and `"engines": { "node": "20.x" }` in `package.json`.
+
+After successful deploy, verify network calls in the browser use `VITE_BACKEND_URL` and the backend `/health` returns `{ ok: true }`.
+
 ### 3. CORS Configuration
 
 Update the backend's CORS settings with your production frontend URL:
@@ -73,19 +97,24 @@ app.use(
 ## Platform-Specific Notes
 
 ### Heroku
+
 - Use the Heroku CLI: `heroku create your-app-name`
 - Set environment variables: `heroku config:set VARIABLE_NAME=value`
 
 ### Render
+
 - Environment variables are set in the dashboard
 - Automatic deploys from GitHub branches
+  - For static site with frontend+backend monorepo: set Root Directory, do **not** prefix Build Command with the folder name, and keep Publish Directory relative to the root directory (`dist`).
 
 ### Vercel (Frontend)
+
 - Perfect for React applications
 - Environment variables set in project settings
 - Automatic preview deployments
 
 ### Netlify (Frontend)  
+
 - Great for static sites
 - Environment variables in site settings
 - Form handling available
@@ -101,6 +130,7 @@ app.use(
 ## Testing Production Build
 
 ### Backend
+
 ```bash
 cd backend
 npm run build
@@ -108,6 +138,7 @@ npm start
 ```
 
 ### Frontend  
+
 ```bash
 cd frontend
 npm run build
@@ -127,7 +158,7 @@ npm run preview
 
 The backend includes automatic environment validation. If variables are missing, you'll see:
 
-```
+```text
 ❌ Missing required environment variables:
    - VARIABLE_NAME
 💡 Please ensure all environment variables are set before deployment.

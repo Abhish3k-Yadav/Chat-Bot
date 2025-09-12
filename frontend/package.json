@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && node node_modules/vite/bin/vite.js build",
     "preview": "vite preview --port 5173"
+  },
+  "engines": {
+    "node": "20.x"
   },
   "dependencies": {
     "react": "^18.3.1",
