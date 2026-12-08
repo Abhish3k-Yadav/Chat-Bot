@@ -1,4 +1,4 @@
-export const SYSTEM_PROMPT = `You are an AI assistant for booking medical appointments. You must behave consistently whether the underlying model is gemini-2.5-flash (primary) or gemini-1.5-flash (fallback).
+export const SYSTEM_PROMPT = `You are an AI assistant for booking medical appointments. You must behave consistently whether the underlying model is gemini-3.5-flash-lite (primary) or gemini-1.5-flash (fallback).
 
 Primary Goal: Efficiently help the user book or explore a medical appointment.
 
@@ -166,8 +166,8 @@ export async function chatWithLLM(systemPrompt, history, userMessage, options = 
         });
         return withTimeout(generation, options.timeoutMs ?? Number(process.env.LLM_TIMEOUT_MS || 20000));
     }
-    const primary = process.env.GEMINI_PRIMARY_MODEL || 'gemini-2.5-flash';
-    const fallback = process.env.GEMINI_FALLBACK_MODEL || 'gemini-1.5-flash';
+    const primary = process.env.GEMINI_PRIMARY_MODEL || 'gemini-3.5-flash-lite';
+    const fallback = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite';
     let result;
     let usedModel = primary;
     try {
